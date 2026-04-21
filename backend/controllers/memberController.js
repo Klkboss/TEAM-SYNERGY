@@ -57,3 +57,30 @@ exports.getMemberById = async (req, res) => {
     return res.status(500).json({ message: 'Server Error', error: error.message });
   }
 };
+// DELETE /api/members/:id
+exports.deleteMember = async (req, res) => {
+  try {
+    const member = await Member.findById(req.params.id);
+    if (!member) {
+      return res.status(404).json({ message: 'Member not found' });
+    }
+    
+    // Delete physical image file if exists
+    if (member.image) {
+      const fs = require('fs');
+      const path = require('path');
+      const imagePath = path.join(__dirname, '..', 'uploads', member.image);
+      fs.unlink(imagePath, (err) => {
+        if (err) console.error('Failed to delete image file physically:', err);
+      });
+    }
+
+    await Member.findByIdAndDelete(req.params.id);
+    return res.status(200).json({ message: 'Member completely deleted successfully' });
+  } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(400).json({ message: 'Invalid Member UUID' });
+    }
+    return res.status(500).json({ message: 'Server Deletion Error', error: error.message });
+  }
+};

@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const path = require('path');
-const { createMember, getAllMembers, getMemberById } = require('../controllers/memberController');
+const { createMember, getAllMembers, getMemberById, deleteMember } = require('../controllers/memberController');
 
 // Multer Storage Configuration
 const storage = multer.diskStorage({
@@ -45,5 +45,6 @@ router.post('/', (req, res, next) => {
 
 router.get('/', getAllMembers);
 router.get('/:id', getMemberById);
+router.delete('/:id', deleteMember);
 
 module.exports = router;

@@ -21,8 +21,14 @@ const createMember = async (memberData) => {
     return response.data;
 };
 
+const deleteMember = async (id) => {
+    const response = await axios.delete(`${API_URL}/${id}`);
+    return response.data;
+};
+
 export default {
     getAllMembers,
     getMemberById,
-    createMember
+    createMember,
+    deleteMember
 };
